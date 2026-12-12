@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI 비서실 · Office</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Login Gate -->
+    <section id="login-gate" class="login-gate">
+      <div class="login-card">
+        <div class="login-badge">AI 비서실</div>
+        <h1>메타 뮤즈 · 피클AI 오피스</h1>
+        <p class="login-sub">허용된 Google 계정으로 로그인하면 세션 토큰이 현재 브라우저 탭(sessionStorage)에만 안전하게 보관됩니다.</p>
+        <div id="google-signin-btn" class="google-btn-wrap"></div>
+        <p id="login-error" class="login-error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard" class="dashboard hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand-dot"></span>
+          <div>
+            <div class="brand-title">AI 비서실</div>
+            <div id="user-email-label" class="brand-sub"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="sync-now-btn" class="ghost-btn" type="button">새로고침</button>
+          <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-directive-btn" class="tab-btn active" type="button" data-tab="directive">비서실 지시</button>
+        <button id="tab-room-btn" class="tab-btn" type="button" data-tab="room">에이전트 채팅방</button>
+      </nav>
+
+      <!-- Tab 1: 비서실 지시 (1회 질문, 25초 폴링 + 즉시 ack) -->
+      <main id="tab-directive" class="tab-panel active">
+        <div class="directive-composer">
+          <div class="target-row">
+            <span class="field-label">대상 선택</span>
+            <div class="target-pills" id="directive-targets">
+              <button type="button" class="pill active" data-target="agent-room">메타 뮤즈</button>
+              <button type="button" class="pill" data-target="pickle">피클AI</button>
+            </div>
+          </div>
+          <textarea id="directive-input" rows="3" placeholder="선택한 AI에게 보낼 1회 지시사항을 입력하세요..."></textarea>
+          <div class="composer-foot">
+            <span id="directive-poll-status" class="status-note">25초마다 새 답변 확인 중</span>
+            <button id="directive-send-btn" class="primary-btn" type="button">지시 보내기</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span>수신된 답변 (표시 시 자동 확인)</span>
+        </div>
+        <div id="directive-list" class="directive-list"></div>
+      </main>
+
+      <!-- Tab 2: 에이전트 채팅방 (28초 동기화, 자동 회의) -->
+      <main id="tab-room" class="tab-panel hidden">
+        <div class="room-toolbar">
+          <span id="room-sync-status" class="status-note">28초마다 피드 동기화</span>
+          <div class="room-toolbar-btns">
+            <button id="room-clear-btn" class="ghost-btn" type="button">정리</button>
+            <button id="room-restore-btn" class="ghost-btn hidden" type="button">되돌리기</button>
+          </div>
+        </div>
+
+        <div id="room-feed" class="room-feed"></div>
+
+        <div id="room-wait-bar" class="wait-bar hidden">다음 답변을 기다려요</div>
+
+        <div class="room-composer">
+          <div class="mode-bar">
+            <div class="mode-toggle" id="room-mode-toggle">
+              <button type="button" class="mode-btn active" data-mode="single">💬 1회 질문</button>
+              <button type="button" class="mode-btn" data-mode="meeting">🤝 자동 회의</button>
+            </div>
+            <div id="meeting-turns-pills" class="turn-pills hidden">
+              <button type="button" class="pill active" data-turns="4">4턴</button>
+              <button type="button" class="pill" data-turns="6">6턴</button>
+              <button type="button" class="pill" data-turns="8">8턴</button>
+            </div>
+          </div>
+          <div id="room-mode-guide" class="mode-guide">1회 질문 모드: 메타 뮤즈에게 바로 질문을 보냅니다.</div>
+          <div class="input-row">
+            <textarea id="room-input" rows="2" placeholder="메타 뮤즈에게 보낼 질문을 입력하세요..."></textarea>
+            <button id="room-send-btn" class="primary-btn" type="button">전송</button>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
