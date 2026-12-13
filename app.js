@@ -7,7 +7,7 @@
   let directiveTarget = "agent-room";
   let roomMode = sessionStorage.getItem(MODE_KEY) || "single";
   let meetingTurns = Number(sessionStorage.getItem(TURNS_KEY) || 4);
-  if (![4, 6, 8].includes(meetingTurns)) meetingTurns = 4;
+  if (![3, 4, 6, 8].includes(meetingTurns)) meetingTurns = 4;
 
   let hiddenFeedIds = new Set();
   let directiveTimer = null;
@@ -174,7 +174,7 @@
     [...items].reverse().forEach((it) => {
       const card = document.createElement("div");
       card.className = "directive-card";
-      const who = it.source === "pickle" ? "피클AI" : "메타 뮤즈";
+      const who = it.source === "pickle" ? "피클AI" : it.source === "gemini" ? "제미나이" : "메타 뮤즈";
       card.innerHTML = `
         <div class="directive-meta"><span>${who}</span><span>${(it.replied_at || "").slice(11, 19)}</span></div>
         <div class="directive-q"></div>
@@ -200,7 +200,7 @@
     });
 
     if (roomMode === "meeting") {
-      $("room-mode-guide").textContent = `자동 회의 모드 (${meetingTurns}턴): 메타 뮤즈 ↔ 피클AI가 ${meetingTurns}턴 동안 번갈아 회의를 진행합니다.`;
+      $("room-mode-guide").textContent = `자동 회의 모드 (${meetingTurns}턴): 메타 뮤즈 → 제미나이 → 피클AI 순으로 ${meetingTurns}턴 회의를 진행합니다.`;
       $("room-input").placeholder = `자동 회의(${meetingTurns}턴) 주제를 입력하세요...`;
     } else {
       $("room-mode-guide").textContent = "1회 질문 모드: 메타 뮤즈에게 바로 질문을 보냅니다.";
@@ -319,7 +319,7 @@
       const badge = isMeeting ? `회의 ${turnIndex}/${maxTurns}` : "";
 
       if (isMeeting && turnIndex >= 2) {
-        const targetLabel = it.source === "pickle" ? "피클AI" : "메타 뮤즈";
+        const targetLabel = it.source === "pickle" ? "피클AI" : it.source === "gemini" ? "제미나이" : "메타 뮤즈";
         const relayRow = document.createElement("div");
         relayRow.className = "relay-badge-row";
         relayRow.dataset.itemId = it.id;
@@ -334,12 +334,14 @@
       }
 
       if (it.status === "done" && it.reply) {
-        const isPickle = it.source === "pickle";
+        const role = it.source === "pickle" ? "pickle" : it.source === "gemini" ? "gemini" : "muse";
+        const label = it.source === "pickle" ? "피클AI" : it.source === "gemini" ? "제미나이" : "메타 뮤즈";
+        const avatarChar = it.source === "pickle" ? "ㅍ" : it.source === "gemini" ? "G" : "M";
         feed.appendChild(
           makeBubbleRow(
-            isPickle ? "pickle" : "muse",
-            isPickle ? "피클AI" : "메타 뮤즈",
-            isPickle ? "ㅍ" : "M",
+            role,
+            label,
+            avatarChar,
             it.reply,
             badge,
             it.id

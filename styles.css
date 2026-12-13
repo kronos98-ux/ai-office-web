@@ -354,7 +354,7 @@ textarea:focus {
   flex-direction: row-reverse;
 }
 
-.msg-row.pickle, .msg-row.muse {
+.msg-row.pickle, .msg-row.muse, .msg-row.gemini {
   align-self: flex-start;
 }
 
@@ -373,6 +373,7 @@ textarea:focus {
 .avatar.user { background: var(--user-bubble); color: var(--user-text); }
 .avatar.pickle { background: var(--pickle-bubble); color: var(--pickle-accent); border: 1px solid #a7f3d0; }
 .avatar.muse { background: var(--muse-bubble); color: var(--muse-accent); border: 1px solid #ddd6fe; }
+.avatar.gemini { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
 
 .msg-col {
   display: flex;
@@ -415,6 +416,7 @@ textarea:focus {
 .bubble.user { background: var(--user-bubble); color: var(--user-text); border-top-right-radius: 4px; }
 .bubble.pickle { background: var(--pickle-bubble); color: #064e3b; border-top-left-radius: 4px; }
 .bubble.muse { background: var(--muse-bubble); color: #3b0764; border-top-left-radius: 4px; }
+.bubble.gemini { background: #e0f2fe; color: #0c4a6e; border-top-left-radius: 4px; }
 
 .relay-badge-row {
   align-self: center;
